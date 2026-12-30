@@ -467,7 +467,9 @@ function renderTemaGrid(gridId, onClickFn, materiaFiltro) {
 
     const nQ = t.questoes ? t.questoes.length : 0;
     const countEl = nQ > 0 ? `<div class="card-count">${nQ} questões</div>` : '';
-    card.innerHTML = `${badge}<div class="icon">${t.icon}</div><div class="nome">${t.nome}</div>${countEl}<div class="desc">${t.desc}</div>`;
+    const editalDisc = typeof EDITAL_BACEN_2026 !== 'undefined' ? EDITAL_BACEN_2026[t.id] : null;
+    const editalBadge = editalDisc ? `<div class="edital-badge" title="Edital BACEN Técnico 2026 — ${editalDisc}">📋 BACEN 2026</div>` : '';
+    card.innerHTML = `${badge}<div class="icon">${t.icon}</div><div class="nome">${t.nome}</div>${countEl}${editalBadge}<div class="desc">${t.desc}</div>`;
     card.addEventListener('click', () => onClickFn(t.id, card));
     grid.appendChild(card);
   });

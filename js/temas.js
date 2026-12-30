@@ -5794,7 +5794,7 @@ h3>Bloco 7 — Abundância e Coleção</h3>
     id: "inteligencia_artificial", materia: 'informatica',
     nome: "Inteligência Artificial",
     icon: "🤖",
-    desc: "📌 IFPA — IA, Machine Learning (supervisionado/não-sup/reforço), Deep Learning, LLMs, IA generativa, ética em IA",
+    desc: "📌 BACEN 2026 · IFPA — IA, Machine Learning (supervisionado/não-sup/reforço), Deep Learning, LLMs, IA generativa, ética em IA",
     teoria: `
 <h3>Inteligência Artificial (IA)</h3>
 <h4 style="color:#7dd3fc;margin:14px 0 6px;">Conceito e História</h4>
@@ -7332,4 +7332,334 @@ h3>Bloco 7 — Abundância e Coleção</h3>
 <p><strong>Ponto crítico de prova</strong>: o Brasil historicamente ocupa posição classificada como IDH "alto" (mas não "muito alto"), com desempenho abaixo da média em rankings de desigualdade (Gini) e em PISA — bancas costumam pedir a interpretação correta da posição relativa do Brasil (não a memorização do valor exato do índice, que muda a cada divulgação).</p>`,
     questoes: []
   },
+  {
+    id: "matematica_financeira", materia: 'matematica',
+    nome: "Matemática Financeira", icon: "💰",
+    desc: "📌 BACEN 2026 — Juros simples/compostos, SAC, Tabela Price, TIR, VPL, payback, descontos e taxas",
+    teoria: `
+<h3>Matemática Financeira — Base Completa para Concursos</h3>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">1. Regimes de Capitalização</h4>
+<p><strong>Capitalização Simples (Linear)</strong>: juros incidem apenas sobre o capital inicial a cada período — juros não rendem juros.<br>Montante: <strong>M = C × (1 + i × n)</strong><br>Juros: J = C × i × n<br>Uso: operações de curto prazo (cheques, duplicatas, letras de câmbio).</p>
+<p><strong>Capitalização Composta (Exponencial)</strong>: juros de cada período incorporam-se ao capital (anatocismo).<br>Montante: <strong>M = C × (1 + i)ⁿ</strong><br>Juros: J = C × [(1 + i)ⁿ − 1]<br>Uso: empréstimos bancários, poupança, financiamentos, fundos.</p>
+<p><strong>Comparação entre regimes:</strong> para n &lt; 1: simples &gt; composto; n = 1: iguais; n &gt; 1: composto &gt; simples. <strong>Ponto crítico para prova</strong>: bancas cobram essa distinção.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">2. Tipos de Taxas</h4>
+<p><strong>Taxa nominal</strong>: taxa declarada que NÃO corresponde ao período real de capitalização. Ex.: "12% a.a. com capitalização mensal" — 12% é nominal; a capitalização ocorre mês a mês.</p>
+<p><strong>Taxa efetiva</strong>: corresponde exatamente ao período de capitalização.<br>Conversão nominal → efetiva: <strong>i_ef = (1 + i_nom/m)^m − 1</strong> (m = número de subcapitalizações).<br>Exemplo: 12% a.a. nominal cap. mensal → (1,01)¹² − 1 ≈ 12,68% a.a. efetiva.</p>
+<p><strong>Taxas equivalentes (regime composto)</strong>: produzem o mesmo montante em períodos diferentes.<br>Fórmula: <strong>(1 + i_a)^na = (1 + i_b)^nb</strong><br>Exemplo: i_mes equivalente à taxa anual: i_m = (1 + i_a)^(1/12) − 1.</p>
+<p>⚠️ <strong>Ponto crítico</strong>: taxas proporcionais (i_a/12 = i_m) são equivalentes APENAS no regime simples — no composto, as equivalentes são diferentes das proporcionais. Questão clássica de banca.</p>
+<p><strong>Taxa real e taxa aparente — Fórmula de Fisher:</strong> (1 + i_ap) = (1 + i_r) × (1 + inflação)<br><strong>i_r = [(1 + i_ap)/(1 + inflação)] − 1</strong><br>Aproximação (taxas pequenas): i_r ≈ i_ap − inflação.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">3. Datas Focais e Equivalência de Capitais</h4>
+<p><strong>Data focal</strong>: data em que todos os fluxos são expressos para comparação. Capitalizar (deslocar para o futuro): FV = PV × (1 + i)ⁿ. Descontar (deslocar para o passado): PV = FV / (1 + i)ⁿ.</p>
+<p><strong>Princípio da equivalência</strong>: dois valores são equivalentes se, descontados ou capitalizados para a mesma data focal e mesma taxa, resultam em montantes idênticos. Base de substituição de dívidas, refinanciamentos e comparação de propostas.</p>
+<p>⚠️ Comparar ou somar valores em datas diferentes sem desconto/capitalização é erro conceitual básico cobrado em prova.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">4. Descontos</h4>
+<table style="width:100%;border-collapse:collapse;font-size:0.82rem;margin:8px 0 14px;">
+<thead><tr style="background:#0c4a6e;color:#7dd3fc;text-align:left;"><th style="padding:8px;">Tipo</th><th style="padding:8px;">Fórmula do Valor Atual (A)</th><th style="padding:8px;">Incide sobre</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #1e293b;"><td style="padding:8px;color:#cbd5e1;"><strong>Simples Comercial</strong> (por fora / bancário)</td><td style="padding:8px;color:#cbd5e1;">A = N × (1 − d × n)</td><td style="padding:8px;color:#cbd5e1;">Valor Nominal (futuro)</td></tr>
+<tr style="border-bottom:1px solid #1e293b;"><td style="padding:8px;color:#cbd5e1;"><strong>Simples Racional</strong> (por dentro)</td><td style="padding:8px;color:#cbd5e1;">A = N / (1 + i × n)</td><td style="padding:8px;color:#cbd5e1;">Valor Atual (presente)</td></tr>
+<tr style="border-bottom:1px solid #1e293b;"><td style="padding:8px;color:#cbd5e1;"><strong>Composto Racional</strong></td><td style="padding:8px;color:#cbd5e1;">A = N × (1 + i)^(−n)</td><td style="padding:8px;color:#cbd5e1;">Valor Atual</td></tr>
+<tr><td style="padding:8px;color:#cbd5e1;"><strong>Composto Comercial</strong></td><td style="padding:8px;color:#cbd5e1;">A = N × (1 − d)^n</td><td style="padding:8px;color:#cbd5e1;">Valor Nominal (por período)</td></tr>
+</tbody></table>
+<p>⚠️ Comparação comercial × racional (regime simples, mesmos i/n): desconto comercial &gt; desconto racional → valor atual comercial &lt; racional. O credor recebe mais com desconto racional. Questão clássica.<br>Relação entre d e i (composto): <strong>d = i/(1 + i)</strong> e <strong>i = d/(1 − d)</strong>.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">5. Séries Uniformes (Anuidades)</h4>
+<p><strong>Classificação:</strong></p>
+<ul>
+<li><strong>Postecipada</strong>: pagamento no fim do período — padrão em financiamentos (salvo indicação contrária).</li>
+<li><strong>Antecipada</strong>: pagamento no início do período — VP é maior: VP_ant = VP_post × (1 + i).</li>
+<li><strong>Diferida</strong>: primeira parcela após k períodos de carência — equivale a série postecipada deslocada k períodos para o futuro.</li>
+</ul>
+<p><strong>Valor Presente postecipada:</strong> VP = PMT × [1 − (1+i)^(−n)] / i</p>
+<p><strong>Valor Futuro postecipada:</strong> VF = PMT × [(1+i)^n − 1] / i</p>
+<p><strong>PMT (prestação):</strong> PMT = VP × i / [1 − (1+i)^(−n)]</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">6. Sistemas de Amortização</h4>
+<p>Componentes de cada parcela: <strong>Prestação (P) = Amortização (A) + Juros (J)</strong>. Juros incidem sobre o saldo devedor (SD) do período.</p>
+<p><strong>SAC — Sistema de Amortização Constante</strong>:</p>
+<ul>
+<li>Amortização constante: A = C/n</li>
+<li>Juros decrescentes a cada período (saldo cai): J_k = SD_k × i</li>
+<li>Prestações decrescentes: P_1 &gt; P_2 &gt; … &gt; P_n</li>
+<li>Saldo devedor: SD_k = C × (1 − k/n)</li>
+<li>Total de juros pago: <strong>MENOR que no Price</strong></li>
+<li>Uso: financiamentos imobiliários (SFH/CEF), BNDES</li>
+</ul>
+<p><strong>Tabela Price (Sistema Francês)</strong>:</p>
+<ul>
+<li>Prestações constantes: P = C × i / [1 − (1+i)^(−n)]</li>
+<li>Nas primeiras parcelas, proporção maior de juros; amortização cresce com o tempo</li>
+<li>Total de juros pago: <strong>MAIOR que no SAC</strong> (amortização mais lenta no início)</li>
+<li>Uso: financiamento de veículos, crédito pessoal, cartão parcelado</li>
+</ul>
+<p><strong>SAM — Sistema de Amortização Misto</strong>: média entre SAC e Price — P_SAM = (P_SAC + P_Price) / 2. Prestações decrescentes. Usado no SFH.</p>
+<table style="width:100%;border-collapse:collapse;font-size:0.82rem;margin:8px 0 14px;">
+<thead><tr style="background:#0c4a6e;color:#7dd3fc;text-align:left;"><th style="padding:7px;">Aspecto</th><th style="padding:7px;">SAC</th><th style="padding:7px;">Tabela Price</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px;color:#cbd5e1;">Amortização</td><td style="padding:7px;color:#cbd5e1;">Constante</td><td style="padding:7px;color:#cbd5e1;">Crescente</td></tr>
+<tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px;color:#cbd5e1;">Prestações</td><td style="padding:7px;color:#cbd5e1;">Decrescentes</td><td style="padding:7px;color:#cbd5e1;">Constantes</td></tr>
+<tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px;color:#cbd5e1;">Juros totais</td><td style="padding:7px;color:#cbd5e1;">Menores</td><td style="padding:7px;color:#cbd5e1;">Maiores</td></tr>
+<tr><td style="padding:7px;color:#cbd5e1;">1ª prestação</td><td style="padding:7px;color:#cbd5e1;">Maior (que a Price)</td><td style="padding:7px;color:#cbd5e1;">Igual a todas</td></tr>
+</tbody></table>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">7. Avaliação de Investimentos (VPL, TIR, Payback)</h4>
+<p><strong>VPL — Valor Presente Líquido</strong>: soma dos fluxos de caixa descontados pela Taxa Mínima de Atratividade (TMA).</p>
+<ul>
+<li>VPL &gt; 0 → projeto viável (cria valor acima da TMA)</li>
+<li>VPL = 0 → retorna exatamente a TMA</li>
+<li>VPL &lt; 0 → destrói valor — rejeitar</li>
+<li>Entre projetos mutuamente exclusivos: escolhe o <strong>maior VPL</strong></li>
+</ul>
+<p><strong>TIR — Taxa Interna de Retorno</strong>: taxa que torna VPL = 0. Critério: TIR &gt; TMA → aceitar; TIR &lt; TMA → rejeitar.</p>
+<ul>
+<li>⚠️ Conflito VPL × TIR (projetos de escalas diferentes): <strong>o VPL prevalece</strong> (maximiza riqueza absoluta)</li>
+<li>Fluxos com múltiplas mudanças de sinal podem gerar múltiplas TIRs</li>
+</ul>
+<p><strong>Payback simples</strong>: tempo para recuperar o investimento sem descontar o valor do dinheiro. Vantagem: intuitivo; desvantagem: ignora o valor temporal do dinheiro.</p>
+<p><strong>Payback descontado</strong>: tempo de recuperação com fluxos descontados pela TMA. ⚠️ Sempre ≥ payback simples (descontar reduz os valores futuros).</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">8. Inflação, Indexação e CET</h4>
+<p><strong>Índices de inflação no Brasil</strong>: IPCA (índice oficial do BACEN, calculado pelo IBGE); IGP-M (FGV, referência em aluguéis); INPC (IBGE, base do salário mínimo).</p>
+<p><strong>Indexação</strong>: ajuste periódico de contratos pela variação de índice de preços — protege o credor. Usada em aluguéis (IGP-M ou IPCA), títulos do Tesouro (NTN-B indexada ao IPCA), contratos de serviços.</p>
+<p><strong>CET — Custo Efetivo Total</strong>: inclui TODOS os encargos (juros, IOF, seguros, tarifas) em uma única taxa anual (Resolução CMN 3.517/2007). Permite comparação real entre propostas de crédito.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">9. Pontos Críticos para Prova</h4>
+<ul>
+<li>Simples: M = C(1+in); Composto: M = C(1+i)ⁿ — não confundir os expoentes</li>
+<li>Taxas proporcionais são equivalentes APENAS no regime simples</li>
+<li>No composto: equivalentes ≠ proporcionais (questão clássica de banca)</li>
+<li>Desconto comercial incide sobre valor futuro → maior desconto → menor valor atual (que o racional)</li>
+<li>SAC: amortização constante, prestações decrescentes, total de juros MENOR</li>
+<li>Price: prestações constantes, amortização crescente, total de juros MAIOR</li>
+<li>VPL &gt; 0 → aceitar; TIR &gt; TMA → aceitar; conflito VPL × TIR → prevalece VPL</li>
+<li>Payback descontado ≥ payback simples (sempre)</li>
+<li>Taxa real (Fisher): i_r = [(1+i_ap)/(1+inflação)] − 1</li>
+<li>CET deve incluir todos os encargos da operação de crédito (não só juros nominais)</li>
+</ul>`,
+    questoes: []
+  },
+  {
+    id: "gestao_orcamentaria_financeira", materia: 'administracao_geral_e_publica',
+    nome: "Gestão Orçamentária e Financeira", icon: "📊",
+    desc: "📌 BACEN 2026 — PPA, LDO, LOA, execução orçamentária, LRF, contabilidade pública aplicada",
+    teoria: `
+<h3>Gestão Orçamentária e Financeira Pública</h3>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">1. Orçamento Público — Conceito e Base Legal</h4>
+<p><strong>Orçamento público</strong>: instrumento de planejamento e controle que prevê as receitas e fixa as despesas do governo para um exercício financeiro. Base: <strong>Art. 165, CF/88</strong> — institui os três instrumentos de planejamento orçamentário: PPA, LDO e LOA.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">2. PPA, LDO e LOA</h4>
+<p><strong>PPA — Plano Plurianual</strong> (Art. 165, §1°, CF/88):</p>
+<ul>
+<li>Vigência: <strong>4 anos</strong> — do 2° ano de um mandato ao 1° ano do mandato seguinte</li>
+<li>Define de forma regionalizada: diretrizes, objetivos e metas para despesas de capital e programas de duração continuada</li>
+<li>Nenhum investimento que ultrapasse 1 exercício pode estar na LOA sem estar previsto no PPA (Art. 167, §1°, CF/88)</li>
+</ul>
+<p><strong>LDO — Lei de Diretrizes Orçamentárias</strong> (Art. 165, §2°, CF/88):</p>
+<ul>
+<li>Vigência: <strong>1 ano</strong> (exercício seguinte)</li>
+<li>Orienta a elaboração da LOA, compatibilizando-a com o PPA</li>
+<li>Estabelece metas e prioridades; com a LRF inclui Anexo de Metas Fiscais e Anexo de Riscos Fiscais</li>
+<li>Regula alterações na legislação tributária para o exercício seguinte</li>
+</ul>
+<p><strong>LOA — Lei Orçamentária Anual</strong> (Art. 165, §5°, CF/88):</p>
+<ul>
+<li>Vigência: <strong>1 ano</strong> (exercício corrente)</li>
+<li>Composição: orçamento fiscal (Poderes da União e fundos), orçamento de investimento das estatais e orçamento da seguridade social (saúde, previdência, assistência)</li>
+<li>Instrumento autorizativo — a dotação orçamentária autoriza mas não obriga a gastar</li>
+</ul>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">3. Créditos Adicionais (Arts. 40–46, Lei 4.320/64)</h4>
+<ul>
+<li><strong>Suplementares</strong>: reforço de dotação já existente. Requer autorização legislativa (pode ser dada na própria LOA até determinado percentual).</li>
+<li><strong>Especiais</strong>: destinados a despesas sem dotação específica na LOA. Requer lei específica.</li>
+<li><strong>Extraordinários</strong>: despesas urgentes e imprevisíveis (guerra, comoção interna, calamidade). Abertos por <strong>decreto do Executivo</strong>, com comunicação imediata ao Legislativo. Não exigem lei prévia.</li>
+</ul>
+<p>⚠️ Ponto crítico: apenas os extraordinários dispensam autorização legislativa prévia.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">4. Execução Orçamentária — Estágios da Despesa (Lei 4.320/64)</h4>
+<ul>
+<li><strong>Empenho</strong> (Art. 58): ato que compromete a dotação orçamentária — cria obrigação de pagamento. Precede qualquer despesa. Tipos: ordinário (valor certo), estimativo (valor não fixado) ou global (contratos de prestação de serviços).</li>
+<li><strong>Liquidação</strong> (Art. 63): verificação do direito do credor (entrega do bem, prestação do serviço, obra executada). Baseada em documentos: nota fiscal, recibo, medição.</li>
+<li><strong>Pagamento</strong> (Art. 64): após liquidada a despesa, a autorização de pagamento extingue a obrigação do Estado.</li>
+</ul>
+<p><strong>Restos a Pagar</strong> (Art. 36, Lei 4.320/64): despesas empenhadas mas não pagas até 31/12 do exercício.</p>
+<ul>
+<li><strong>Processados</strong>: empenhados E liquidados (direito do credor reconhecido) — apenas aguardam pagamento</li>
+<li><strong>Não-processados</strong>: empenhados mas NÃO liquidados — direito do credor ainda não verificado; podem ser cancelados</li>
+</ul>
+<p><strong>Suprimento de Fundos</strong> (Art. 68, Lei 4.320/64): regime de adiantamento — numerário entregue a servidor para despesas de pequeno vulto, em viagens ou de caráter sigiloso. Deve ser prestado contas no prazo fixado em lei. Vedado a servidor em alcance, responsável por dois suprimentos do exercício ou que não tenha prestado contas do anterior.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">5. Lei de Responsabilidade Fiscal — LRF (LC 101/2000)</h4>
+<p>Estabelece normas de finanças públicas voltadas para a <strong>responsabilidade na gestão fiscal</strong>. Aplica-se à União, Estados, DF, Municípios e entidades da administração indireta.</p>
+<p><strong>Princípios fundamentais</strong>: planejamento, transparência, controle e responsabilidade.</p>
+<p><strong>Limites de despesa com pessoal</strong> (Arts. 19–20):</p>
+<ul>
+<li>União: <strong>50%</strong> da RCL (Receita Corrente Líquida)</li>
+<li>Estados, DF e Municípios: <strong>60%</strong> da RCL</li>
+<li>Se atingir 95% do limite: vedado novos gastos com pessoal (horas extras, reajustes, contratações)</li>
+</ul>
+<p><strong>Resultado primário × nominal</strong>: resultado primário = receitas − despesas excluindo juros da dívida; resultado nominal inclui os juros. As metas fiscais são fixadas na LDO (Anexo de Metas Fiscais) para 3 exercícios.</p>
+<p><strong>Vedações no último ano de mandato</strong> (Arts. 35–42): vedado contrair operações de crédito superiores às despesas de capital; deixar restos a pagar sem disponibilidade de caixa; antecipar receita de operações futuras.</p>
+<p><strong>Transparência — relatórios obrigatórios</strong>: <strong>RREO</strong> (Relatório Resumido da Execução Orçamentária, bimestral) e <strong>RGF</strong> (Relatório de Gestão Fiscal, quadrimestral).</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">6. Contabilidade Aplicada ao Setor Público (CASP/MCASP)</h4>
+<p>O <strong>MCASP</strong> (Manual de Contabilidade Aplicada ao Setor Público), editado pela STN, padroniza os procedimentos contábeis de acordo com as NBC T SP (que convergem para as IPSAS internacionais).</p>
+<p><strong>Regimes contábeis</strong>: competência para o patrimônio; caixa para o orçamento. Resultado patrimonial = variações patrimoniais aumentativas (VPA) − variações patrimoniais diminutivas (VPD).</p>
+<p><strong>Demonstrações contábeis obrigatórias</strong> (Lei 4.320/64 e MCASP): Balanço Orçamentário, Balanço Financeiro, Balanço Patrimonial, Demonstração das Variações Patrimoniais (DVP), Demonstração dos Fluxos de Caixa (DFC) e Demonstração das Mutações do Patrimônio Líquido (DMPL).</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">7. Controle Interno e Externo</h4>
+<p><strong>Controle interno</strong> (Art. 74, CF/88): mantido por cada Poder para avaliar cumprimento das metas do PPA, execução dos orçamentos e legalidade/eficiência dos atos. No Executivo federal: coordenado pela <strong>CGU</strong> (Controladoria-Geral da União).</p>
+<p><strong>Controle externo</strong>: exercido pelo <strong>Congresso Nacional</strong> com auxílio do <strong>TCU</strong> (Tribunal de Contas da União) — aprecia contas do Presidente, julga contas dos administradores, fiscaliza execução orçamentária (Art. 71, CF/88).</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">8. BACEN — Autonomia Administrativa e Financeira</h4>
+<p>O Banco Central é autarquia especial. A <strong>LC 179/2021</strong> conferiu autonomia técnica, operacional, administrativa e financeira. Dirigentes têm <strong>mandato fixo</strong>: Presidente (4 anos, reconduzível uma vez) e 8 Diretores (4 anos cada). Resultado financeiro do BACEN é transferido ao Tesouro Nacional (superávit) ou coberto pelo Tesouro (déficit).</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">9. Pontos Críticos para Prova</h4>
+<ul>
+<li>PPA = 4 anos; LDO e LOA = 1 ano cada</li>
+<li>Crédito extraordinário: único que dispensa autorização legislativa prévia (aberto por decreto)</li>
+<li>Estágios da despesa: empenho → liquidação → pagamento (nessa ordem obrigatória)</li>
+<li>Restos a pagar processados = empenhados E liquidados; não-processados = apenas empenhados</li>
+<li>LRF — limite de pessoal: 50% RCL para União; 60% RCL para estados e municípios</li>
+<li>RREO: bimestral; RGF: quadrimestral</li>
+<li>TCU: controle externo; CGU: controle interno do Executivo federal</li>
+<li>LC 179/2021: autonomia do BACEN — mandato fixo dos dirigentes</li>
+</ul>`,
+    questoes: []
+  },
+  {
+    id: "seguranca_institucional", materia: 'administracao_geral_e_publica',
+    nome: "Segurança Institucional", icon: "🛡️",
+    desc: "📌 BACEN 2026 — Gestão de riscos, continuidade de negócios, prevenção de fraudes, compliance, inteligência corporativa",
+    teoria: `
+<h3>Segurança Institucional</h3>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">1. Gestão de Riscos Operacionais</h4>
+<p><strong>Risco operacional</strong> (Basileia III/BACEN): "possibilidade de ocorrência de perdas resultantes de falha, deficiência ou inadequação de processos internos, pessoas e sistemas, ou de eventos externos" — inclui risco legal, mas exclui risco estratégico e reputacional na definição mais estrita.</p>
+<p><strong>Componentes do risco</strong>:</p>
+<ul>
+<li><strong>Ativo</strong>: bem ou recurso de valor para a organização (dados, sistemas, instalações, pessoas, processos)</li>
+<li><strong>Vulnerabilidade</strong>: fraqueza que pode ser explorada por uma ameaça</li>
+<li><strong>Ameaça</strong>: potencial causa de incidente indesejável</li>
+<li><strong>Probabilidade</strong>: estimativa da chance de ocorrência</li>
+<li><strong>Impacto</strong>: consequência potencial caso o risco se materialize</li>
+<li><strong>Risco inerente</strong>: risco bruto, antes dos controles. <strong>Risco residual</strong>: risco remanescente após a aplicação dos controles</li>
+</ul>
+<p><strong>Processo de gestão de riscos (ISO 31000:2018)</strong>: identificação → análise (probabilidade × impacto) → avaliação (priorização) → tratamento → monitoramento → comunicação.</p>
+<p><strong>Respostas ao risco</strong>:</p>
+<ul>
+<li><strong>Aceitar</strong>: conviver com o risco (nível tolerável)</li>
+<li><strong>Mitigar</strong>: reduzir probabilidade e/ou impacto por controles</li>
+<li><strong>Transferir</strong>: repassar o impacto para terceiros (seguros, contratos)</li>
+<li><strong>Evitar</strong>: eliminar a atividade/processo que gera o risco</li>
+</ul>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">2. Gestão de Continuidade de Negócios (GCN)</h4>
+<p><strong>PCN/BCP — Plano de Continuidade de Negócios</strong>: conjunto de procedimentos para manter ou restaurar as operações críticas durante e após uma interrupção. Norma de referência: <strong>ABNT NBR ISO 22301:2020</strong>.</p>
+<p><strong>Conceitos-chave</strong>:</p>
+<ul>
+<li><strong>RTO — Recovery Time Objective</strong>: tempo máximo tolerável para restaurar uma função crítica</li>
+<li><strong>RPO — Recovery Point Objective</strong>: quantidade máxima de dados que a organização aceita perder (tempo de retrocesso nos dados)</li>
+<li><strong>MAO — Maximum Acceptable Outage</strong>: tempo máximo de paralisação antes de causar dano inaceitável</li>
+<li><strong>BIA — Business Impact Analysis</strong>: análise de impacto nos negócios — identifica processos críticos, dependências e consequências de interrupções</li>
+</ul>
+<p><strong>Tipos de planos complementares</strong>:</p>
+<ul>
+<li><strong>DRP — Disaster Recovery Plan</strong>: foco em TI — restauração de sistemas e dados após falha catastrófica</li>
+<li><strong>PCO — Plano de Continuidade Operacional</strong>: mantém operações críticas durante a fase de recuperação</li>
+<li><strong>PGC — Plano de Gerenciamento de Crises</strong>: gestão da comunicação e das decisões durante a crise</li>
+</ul>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">3. Gestão de Crises</h4>
+<p><strong>Crise institucional</strong>: evento que ameaça a reputação, as operações ou a existência de uma organização — pode ser de origem interna (fraudes, escândalos, falhas sistêmicas) ou externa (desastres, ataques cibernéticos, pandemias).</p>
+<p><strong>Comitê de Crise</strong>: grupo ad hoc acionado quando a crise é declarada — alta gestão, comunicação, jurídico, operações, TI. Responsável pelas decisões e pela comunicação institucional.</p>
+<p><strong>Comunicação de crise</strong>: deve ser ágil, precisa e transparente. Silêncio institucional ou informações contraditórias agravam a percepção de risco pelos stakeholders. Princípio: "say it first, say it all, say it yourself".</p>
+<p><strong>Fases do gerenciamento</strong>: Pré-crise (prevenção, preparação, monitoramento) → Crise (ativação, contenção, resposta, comunicação) → Pós-crise (recuperação, aprendizado, revisão dos planos).</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">4. Prevenção e Detecção de Fraudes</h4>
+<p><strong>Triângulo da Fraude</strong> (Donald Cressey): toda fraude envolve simultaneamente — <strong>Pressão</strong> (motivação, necessidade financeira), <strong>Oportunidade</strong> (falha nos controles internos) e <strong>Racionalização</strong> (justificativa moral do fraudador). O controle interno atua principalmente reduzindo a <strong>oportunidade</strong>.</p>
+<p><strong>Tipos de fraude corporativa</strong>:</p>
+<ul>
+<li><strong>Fraude interna</strong>: praticada por empregados, colaboradores ou gestores — desvio de ativos, manipulação contábil, corrupção</li>
+<li><strong>Fraude externa</strong>: praticada por terceiros — fornecedores, clientes, agentes externos</li>
+<li><strong>Conluio</strong>: duas ou mais pessoas cooperam na fraude — aumenta o risco de burla dos controles (segregação de funções ineficaz contra conluio)</li>
+</ul>
+<p><strong>Controles preventivos, detectivos e corretivos</strong>:</p>
+<ul>
+<li><strong>Preventivos</strong>: reduzem a probabilidade antes de ocorrer — segregação de funções, política de alçadas, auditoria pré-pagamento</li>
+<li><strong>Detectivos</strong>: identificam ocorrências após acontecerem — auditoria interna, conciliação de contas, análise de dados</li>
+<li><strong>Corretivos</strong>: corrigem os efeitos — acionamento judicial, revisão de processos, treinamento pós-incidente</li>
+</ul>
+<p><strong>Canal de denúncias (Whistleblowing)</strong>: mecanismo formal e anônimo para reportar irregularidades sem medo de retaliação. Obrigatório para empresas sujeitas à <strong>Lei Anticorrupção (Lei 12.846/2013)</strong> que possuem programa de integridade. <strong>Lei 13.608/2018</strong>: detalha o canal de comunicação sobre crimes no âmbito federal.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">5. Inteligência Competitiva e Contrainteligência</h4>
+<p><strong>Inteligência competitiva</strong>: coleta, análise e uso ético de informações sobre o ambiente externo (concorrentes, mercado, tecnologia, regulação) para apoiar decisões estratégicas. Ciclo: coleta → processamento → análise → disseminação → ação. Diferencia-se de espionagem industrial (ilegal) por usar apenas fontes lícitas (OSINT).</p>
+<p><strong>Contrainteligência</strong>: conjunto de medidas para proteger informações sensíveis da organização contra espionagem, sabotagem e vazamento. Envolve: controle de acesso à informação (need-to-know), cultura de segurança, monitoramento de comportamentos anômalos, proteção de propriedade intelectual.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">6. Segurança Física e Patrimonial</h4>
+<p><strong>Perímetros de segurança</strong>: modelo de proteção em camadas concêntricas — quanto mais ao centro, maior o nível de proteção exigido. Ex.: muro/cerca → guarita → recepção → área restrita → sala-cofre/CPD.</p>
+<p><strong>Controle de acesso</strong>: autenticação pelo que a pessoa <strong>é</strong> (biometria), <strong>tem</strong> (crachá, token) ou <strong>sabe</strong> (senha, PIN). Autenticação multifator (MFA) combina dois ou mais fatores.</p>
+<p><strong>CFTV</strong>: sistema de vigilância por câmeras — controle detectivo; isolado não impede o incidente, mas registra para investigação.</p>
+<p><strong>Gestão de visitantes</strong>: identificação, credenciamento, escolta em áreas sensíveis, registro de entrada e saída.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">7. Conformidade (Compliance)</h4>
+<p><strong>Compliance</strong>: conjunto de medidas que garantem que a organização cumpra leis, regulamentações, normas internas e padrões éticos. No setor financeiro: compliance regulatório (BACEN, CMN, CVM) e compliance antissuborno/anticorrupção.</p>
+<p><strong>Programa de Integridade</strong> (Lei Anticorrupção, Dec. 8.420/2015): inclui comprometimento da alta direção, código de ética/conduta, treinamentos, canal de denúncias, controles internos e diligência em terceiros. A existência de programa de integridade é <strong>fator atenuante</strong> na aplicação de penalidades da Lei 12.846/2013.</p>
+<p><strong>Segregação de funções</strong>: separação das responsabilidades de autorizar, registrar e custodiar — impede que uma única pessoa controle um processo inteiro, reduzindo o risco de fraude e erro. Controle mais importante em ambientes de alto risco.</p>
+<h4 style="color:#7dd3fc;margin:14px 0 6px;">8. Pontos Críticos para Prova</h4>
+<ul>
+<li>Risco = probabilidade × impacto; risco residual = após controles</li>
+<li>Respostas ao risco: aceitar, mitigar, transferir, evitar</li>
+<li>RTO: tempo máximo para restaurar; RPO: perda máxima de dados aceitável</li>
+<li>Triângulo da Fraude: pressão + oportunidade + racionalização</li>
+<li>Controles preventivos evitam; detectivos identificam; corretivos corrigem</li>
+<li>Canal de denúncias: anonimato + proteção contra retaliação</li>
+<li>Contrainteligência: proteger informações próprias; Inteligência competitiva: monitorar o ambiente</li>
+<li>Segregação de funções: separar quem autoriza, registra e custodia</li>
+<li>PCN/BCP: restaurar operações críticas; DRP: restaurar TI; PGC: gerir comunicação de crise</li>
+<li>Programa de integridade (Lei 12.846/2013): fator atenuante na Lei Anticorrupção</li>
+</ul>`,
+    questoes: []
+  },
 ];
+
+// ══════════════════════════════════════════════════════════
+//  EDITAL BACEN TÉCNICO 2026 — mapa id → disciplina
+//  Usado em renderTemaGrid para exibir o badge "📋 BACEN 2026"
+// ══════════════════════════════════════════════════════════
+const EDITAL_BACEN_2026 = {
+  // ── Língua Portuguesa (10 questões) ──────────────────────────────────
+  ditongos: 'Língua Portuguesa', digrafos: 'Língua Portuguesa',
+  encontrosConsonantais: 'Língua Portuguesa', hiatos: 'Língua Portuguesa',
+  fonemas: 'Língua Portuguesa', silabas: 'Língua Portuguesa',
+  acentuacaoGrafica: 'Língua Portuguesa', tonicidade: 'Língua Portuguesa',
+  crase: 'Língua Portuguesa', classesGramaticais: 'Língua Portuguesa',
+  ortografia: 'Língua Portuguesa', tritongos: 'Língua Portuguesa',
+  formacaoPalavras: 'Língua Portuguesa', hifen: 'Língua Portuguesa',
+  concordancia: 'Língua Portuguesa', colocacaoPronominal: 'Língua Portuguesa',
+  paronimosHomonimos: 'Língua Portuguesa', interpretacaoTextos: 'Língua Portuguesa',
+  pontuacao: 'Língua Portuguesa', regencia: 'Língua Portuguesa',
+  analiseSintatica: 'Língua Portuguesa', temposVerbais: 'Língua Portuguesa',
+  estruturaTextual: 'Língua Portuguesa', tiposGeneros: 'Língua Portuguesa',
+  transitividade: 'Língua Portuguesa', reescritaFrases: 'Língua Portuguesa',
+  figurasLinguagem: 'Língua Portuguesa', variacaoLinguistica: 'Língua Portuguesa',
+  producaoTextual: 'Língua Portuguesa', redacao_oficial: 'Língua Portuguesa',
+  funcoes_linguagem: 'Língua Portuguesa', sinonimia_antonimia: 'Língua Portuguesa',
+  // ── Raciocínio Lógico e Matemática Financeira (6 questões) ───────────
+  raciocinio_logico_geral: 'Raciocínio Lógico e Matemática',
+  analise_combinatoria_geral: 'Raciocínio Lógico e Matemática',
+  probabilidade_geral: 'Raciocínio Lógico e Matemática',
+  sequencias_pa_pg_geral: 'Raciocínio Lógico e Matemática',
+  estatistica_geral: 'Raciocínio Lógico e Matemática',
+  matematica_geral: 'Raciocínio Lógico e Matemática',
+  matematica_financeira: 'Raciocínio Lógico e Matemática',
+  // ── Letramento em Tecnologia e IA (10 questões) ──────────────────────
+  software_geral: 'Letramento em Tecnologia',
+  seguranca_informacao_geral: 'Letramento em Tecnologia',
+  inteligencia_artificial: 'Letramento em Tecnologia',
+  ciencia_dados: 'Letramento em Tecnologia',
+  sistemas_governamentais: 'Letramento em Tecnologia',
+  // ── Cidadania / Ética e Legislação (4 questões) ──────────────────────
+  etica_servico_publico: 'Cidadania',
+  direito_administrativo_servidor_8112: 'Cidadania',
+  // ── Dir. Constitucional e Administrativo (10 questões) ───────────────
+  direito_constitucional_geral: 'Dir. Constitucional e Administrativo',
+  direito_administrativo_atos: 'Dir. Constitucional e Administrativo',
+  lei_9784_processo_administrativo: 'Dir. Constitucional e Administrativo',
+  // ── Gestão Pública (8 questões) ──────────────────────────────────────
+  administracao_geral_fundamentos: 'Gestão Pública',
+  administracao_publica_agp: 'Gestão Pública',
+  gestao_estrategica_qualidade_geral: 'Gestão Pública',
+  gestao_projetos_geral: 'Gestão Pública',
+  // ── Gestão de Pessoas (8 questões) ───────────────────────────────────
+  gestao_pessoas_geral: 'Gestão de Pessoas',
+  // ── Gestão Logística e Patrimonial (8 questões) ──────────────────────
+  arquivologia_geral: 'Gestão Logística e Patrimonial',
+  licitacoes_contratos_geral: 'Gestão Logística e Patrimonial',
+  gestao_recursos_materiais: 'Gestão Logística e Patrimonial',
+  // ── Gestão Orçamentária e Financeira (8 questões) ────────────────────
+  contabilidade_basica: 'Gestão Orçamentária e Financeira',
+  gestao_orcamentaria_financeira: 'Gestão Orçamentária e Financeira',
+  // ── Segurança Institucional (8 questões) ─────────────────────────────
+  seguranca_institucional: 'Segurança Institucional',
+};
