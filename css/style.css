@@ -553,6 +553,12 @@
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #1e293b;
+      padding-top: 4px;
+      padding-bottom: 4px;
     }
     .teoria-sec-header h2 { margin-bottom: 0; flex: 1; }
     .btn-editar-secao-teoria {
