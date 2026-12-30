@@ -332,6 +332,8 @@ let tempoSimulado    = TEMPO_POR_QUESTAO;
 let respondeu        = false;
 let selecionadaAtual = null; // índice original da alternativa marcada, aguardando confirmação
 let filaPuladas          = [];   // questões puladas aguardando rodada extra
+let _editEl = null, _editTemaId = null, _editHtmlBackup = null;
+const _teoriaEditsCache = {};
 let emRodadaPuladas      = false; // true quando estamos respondendo as puladas
 let historicoNavegacao   = []; // stack: cada entrada = {indice, questao, estado, respostaDada, respondeu}
 
@@ -527,8 +529,21 @@ function abrirTeoria(id) {
         <p style="color:#94a3b8;font-size:0.85rem;">${t.desc}</p>
       </div>
     </div>
-    <div class="teoria-body">${t.teoria}</div>
+    <div class="teoria-body" data-teoria-id="${t.id}">${t.teoria}</div>
   `;
+  // Carrega override do Firebase, se houver
+  if (window.teoriaSync) {
+    window.teoriaSync.carregarEditTeoria(t.id).then(html => {
+      if (html) {
+        _teoriaEditsCache[t.id] = html;
+        const el = container.querySelector('.teoria-body');
+        if (el && _editEl !== el) el.innerHTML = html;
+      }
+    });
+  } else if (_teoriaEditsCache[t.id]) {
+    const el = container.querySelector('.teoria-body');
+    if (el) el.innerHTML = _teoriaEditsCache[t.id];
+  }
   ir('screen-study-content');
 }
 
@@ -1276,8 +1291,21 @@ function _mostrarTodasTeoriasEmpilhadas(temaIds) {
     const sec = document.createElement('div');
     sec.className = 'teoria-panel-tema';
     sec.id = `teoria-sec-${i}`;
-    sec.innerHTML = `<h2>${t.icon} ${t.nome}</h2><div class="teoria-body">${t.teoria}</div>`;
+    sec.innerHTML = `<div class="teoria-sec-header"><h2>${t.icon} ${t.nome}</h2><button class="btn-editar-secao-teoria" data-tema-id="${t.id}" title="Editar teoria">✏️</button></div><div class="teoria-body" data-teoria-id="${t.id}">${t.teoria}</div>`;
     body.appendChild(sec);
+
+    // Carrega override do Firebase, se houver
+    const bodyEl = sec.querySelector('.teoria-body');
+    if (window.teoriaSync) {
+      window.teoriaSync.carregarEditTeoria(t.id).then(html => {
+        if (html) {
+          _teoriaEditsCache[t.id] = html;
+          if (bodyEl && _editEl !== bodyEl) bodyEl.innerHTML = html;
+        }
+      });
+    } else if (_teoriaEditsCache[t.id] && bodyEl) {
+      bodyEl.innerHTML = _teoriaEditsCache[t.id];
+    }
 
     if (i < temas.length - 1) {
       const hr = document.createElement('hr');
@@ -1479,6 +1507,73 @@ function abrirTeoriaEmAncora(nomeSecao, ancorId) {
 
 document.getElementById('btn-fechar-topicos').addEventListener('click', fecharModalTopicos);
 document.getElementById('topicos-overlay').addEventListener('click', fecharModalTopicos);
+
+// ══════════════════════════════════════════════════════════
+//  EDIÇÃO DE TEORIA
+// ══════════════════════════════════════════════════════════
+function _iniciarEdicao(temaId, bodyEl) {
+  if (_editEl) _cancelarEdicao();
+  _editEl = bodyEl;
+  _editTemaId = temaId;
+  _editHtmlBackup = bodyEl.innerHTML;
+  bodyEl.setAttribute('contenteditable', 'true');
+  bodyEl.classList.add('teoria-editando');
+  bodyEl.focus();
+  document.getElementById('teoria-edit-toolbar').classList.remove('hidden');
+}
+
+async function _salvarEdicao() {
+  if (!_editEl || !_editTemaId) return;
+  const html = _editEl.innerHTML;
+  const btnSalvar = document.getElementById('btn-teoria-salvar');
+  btnSalvar.textContent = '⏳ Salvando...';
+  btnSalvar.disabled = true;
+  let ok = false;
+  if (window.teoriaSync) ok = await window.teoriaSync.salvarEditTeoria(_editTemaId, html);
+  if (ok) {
+    _teoriaEditsCache[_editTemaId] = html;
+    btnSalvar.textContent = '✅ Salvo!';
+    setTimeout(() => { btnSalvar.textContent = '💾 Salvar'; btnSalvar.disabled = false; _sairModoEdicao(); }, 1000);
+  } else {
+    btnSalvar.textContent = '❌ Erro — tente de novo';
+    setTimeout(() => { btnSalvar.textContent = '💾 Salvar'; btnSalvar.disabled = false; }, 2500);
+  }
+}
+
+function _cancelarEdicao() {
+  if (!_editEl) return;
+  _editEl.innerHTML = _editHtmlBackup;
+  _sairModoEdicao();
+}
+
+function _sairModoEdicao() {
+  if (_editEl) {
+    _editEl.removeAttribute('contenteditable');
+    _editEl.classList.remove('teoria-editando');
+  }
+  _editEl = null; _editTemaId = null; _editHtmlBackup = null;
+  document.getElementById('teoria-edit-toolbar').classList.add('hidden');
+}
+
+// Botão Salvar / Cancelar da toolbar flutuante
+document.getElementById('btn-teoria-salvar').addEventListener('click', _salvarEdicao);
+document.getElementById('btn-teoria-cancelar').addEventListener('click', _cancelarEdicao);
+
+// Botão Editar na tela de Estudo (screen-study-content)
+document.getElementById('btn-editar-teoria').addEventListener('click', () => {
+  if (!temaAtual) return;
+  const bodyEl = document.querySelector('#teoria-container .teoria-body');
+  if (bodyEl) _iniciarEdicao(temaAtual.id, bodyEl);
+});
+
+// Botões ✏️ por seção no painel de teoria (simulado)
+document.getElementById('teoria-panel-body').addEventListener('click', e => {
+  const btn = e.target.closest('.btn-editar-secao-teoria');
+  if (!btn) return;
+  const temaId = btn.dataset.temaId;
+  const bodyEl = btn.closest('.teoria-panel-tema').querySelector('.teoria-body');
+  if (temaId && bodyEl) _iniciarEdicao(temaId, bodyEl);
+});
 
 // ══════════════════════════════════════════════════════════
 //  INICIALIZAÇÃO

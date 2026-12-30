@@ -137,6 +137,9 @@
     <button class="btn btn-secondary" id="btn-copiar-teoria" style="margin-top: 8px;">
       📋 Copiar Conteúdo
     </button>
+    <button class="btn btn-secondary" id="btn-editar-teoria" style="margin-top: 8px;">
+      ✏️ Editar teoria
+    </button>
     <button class="btn btn-success" id="btn-fazer-simulado-da-teoria" style="margin-top: 8px;">
       Praticar com simulado deste tema →
     </button>
@@ -296,6 +299,15 @@
     <button id="btn-fechar-topicos" class="teoria-panel-close">✕</button>
   </div>
   <div id="topicos-modal-body" class="topicos-modal-body"></div>
+</div>
+
+<!-- Toolbar flutuante de edição de teoria -->
+<div id="teoria-edit-toolbar" class="hidden">
+  <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">✏️ Editando — toque fora para sair</div>
+  <div style="display:flex;gap:10px;">
+    <button id="btn-teoria-salvar" class="btn-teoria-salvar">💾 Salvar</button>
+    <button id="btn-teoria-cancelar" class="btn-teoria-cancelar">✕ Cancelar</button>
+  </div>
 </div>
 
 <!-- Painel de Teoria (slide-in, fora do container para overlay full-screen) -->

@@ -299,6 +299,33 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', flushImediato);
 
+// ── EDIÇÃO DE TEORIA (Firebase override) ──
+async function salvarEditTeoria(temaId, html) {
+  if (!auth.currentUser) return false;
+  try {
+    await setDoc(doc(db, 'usuarios', auth.currentUser.uid, 'teoria_edits', temaId), {
+      html, updatedAt: Date.now(),
+    });
+    return true;
+  } catch (e) {
+    console.warn('[teoriaSync] erro ao salvar:', e);
+    return false;
+  }
+}
+
+async function carregarEditTeoria(temaId) {
+  if (!auth.currentUser) return null;
+  try {
+    const snap = await getDoc(doc(db, 'usuarios', auth.currentUser.uid, 'teoria_edits', temaId));
+    return snap.exists() ? snap.data().html : null;
+  } catch (e) {
+    console.warn('[teoriaSync] erro ao carregar:', e);
+    return null;
+  }
+}
+
+window.teoriaSync = { salvarEditTeoria, carregarEditTeoria };
+
 window.progressoSync = {
   // imediato=true pula o debounce de 1,5s e envia na hora -- usado por
   // app.js quando uma sessão NOVA é salva pela 1ª vez (início de simulado),
