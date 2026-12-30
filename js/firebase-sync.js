@@ -45,7 +45,7 @@ const firebaseConfig = {
   appId: "1:833304621650:web:72087c569b53602b7be58b",
 };
 
-const CHAVES = ['desempenho', 'sessoes_ativas', 'qdif'];
+const CHAVES = ['desempenho', 'sessoes_ativas', 'qdif', 'teoria_edits'];
 const CHAVE_ATUALIZADO_EM = 'progressoAtualizadoEm';
 const CHAVE_LOGADO = 'user_logged_in';
 
@@ -299,13 +299,16 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', flushImediato);
 
-// ── EDIÇÃO DE TEORIA (Firebase override) ──
+// ── EDIÇÃO DE TEORIA (localStorage + sync existente) ──
+// Armazena sob a chave 'teoria_edits' (incluída em CHAVES) como JSON {temaId: html}.
+// Sincroniza com Firestore automaticamente pelo mecanismo de progresso existente,
+// sem precisar de regras novas no Firestore.
 async function salvarEditTeoria(temaId, html) {
-  if (!auth.currentUser) return false;
   try {
-    await setDoc(doc(db, 'usuarios', auth.currentUser.uid, 'teoria_edits', temaId), {
-      html, updatedAt: Date.now(),
-    });
+    const edits = JSON.parse(localStorage.getItem('teoria_edits') || '{}');
+    edits[temaId] = html;
+    localStorage.setItem('teoria_edits', JSON.stringify(edits));
+    if (window.progressoSync) window.progressoSync.marcarAtualizado();
     return true;
   } catch (e) {
     console.warn('[teoriaSync] erro ao salvar:', e);
@@ -314,12 +317,10 @@ async function salvarEditTeoria(temaId, html) {
 }
 
 async function carregarEditTeoria(temaId) {
-  if (!auth.currentUser) return null;
   try {
-    const snap = await getDoc(doc(db, 'usuarios', auth.currentUser.uid, 'teoria_edits', temaId));
-    return snap.exists() ? snap.data().html : null;
+    const edits = JSON.parse(localStorage.getItem('teoria_edits') || '{}');
+    return edits[temaId] || null;
   } catch (e) {
-    console.warn('[teoriaSync] erro ao carregar:', e);
     return null;
   }
 }
