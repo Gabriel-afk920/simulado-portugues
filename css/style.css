@@ -639,10 +639,15 @@
 ::highlight(localizador) { background-color: #fde047; color: #111; }
 .loc-campo { width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 1rem; border-radius: 10px; border: 1px solid #64748b; background: transparent; color: inherit; }
 .loc-info { font-size: 0.85rem; color: #94a3b8; margin: 6px 0; }
-.loc-lista { max-height: 45vh; overflow-y: auto; }
+.loc-indice, .loc-texto { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #3b82f6; border-radius: 10px; background: transparent; color: #7dd3fc; font: inherit; cursor: pointer; }
+.loc-texto { margin-bottom: 6px; }
+.loc-grupo { margin: 4px 0; }
+.loc-grupo summary { padding: 10px 8px; cursor: pointer; font-weight: 600; border-bottom: 1px solid #64748b44; }
+.loc-grupo .loc-grupo, .loc-grupo > .loc-item { margin-left: 12px; width: calc(100% - 12px); }
+.loc-lista { max-height: 60vh; overflow-y: auto; }
 .loc-item { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border: 1px solid #64748b55; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .loc-item:hover, .loc-item:focus-visible { border-color: #3b82f6; }
 .loc-titulo { font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; }
 .loc-trecho { font-size: 0.9rem; line-height: 1.45; }
 .loc-trecho mark { background: #fde047; color: #111; border-radius: 2px; }
-.loc-alvo { scroll-margin-top: 100px; outline: 3px solid #facc15; outline-offset: 3px; border-radius: 4px; }
+.loc-alvo { scroll-margin-top: 145px; outline: 3px solid #facc15; outline-offset: 3px; border-radius: 4px; }
