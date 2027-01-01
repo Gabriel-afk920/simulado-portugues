@@ -139,12 +139,9 @@
     // dentro do tema: ao trocar de tema, a busca anterior não vale mais
     if (noTema) {
       new MutationObserver(() => {
-        const id = temaAtual && temaAtual.id;
-        if (caixa.dataset.tema !== id) {
-          caixa.dataset.tema = id;
-          campo.value = '';
-          limparResultados();
-        }
+        clearTimeout(espera);
+        campo.value = '';
+        limparResultados();
       }).observe(document.getElementById('teoria-container'), { childList: true });
     }
   }
