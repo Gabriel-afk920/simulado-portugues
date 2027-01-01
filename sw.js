@@ -2,7 +2,7 @@
 
 // Bump this version whenever you deploy new files.
 // The browser detects any change in sw.js and reinstalls automatically.
-const CACHE_VERSION = 'v298';
+const CACHE_VERSION = 'v299';
 // partes do banco de questões -- lista atualizada por lib/banco_app.js
 const BANCO_ARQUIVOS = ['./questoes_banco.js', './questoes_banco_1.js', './questoes_banco_2.js', './questoes_banco_3.js'];
 const CACHE_NAME    = `simulado-portugues-${CACHE_VERSION}`;
@@ -13,6 +13,7 @@ const ASSETS = [
   './manifest.json',
   './css/style.css',
   './js/app.js',
+  './js/localizador.js',
   './js/init.js',
   './js/temas.js',
   './js/firebase-sync.js',
