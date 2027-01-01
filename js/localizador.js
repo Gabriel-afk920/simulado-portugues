@@ -37,14 +37,14 @@
     return blocos;
   }
 
-  function buscar(consulta, temaId) {
+  function buscar(consulta, temas) {
     const termos = normalizar(consulta).split(/\s+/).filter(x => x.length > 1);
     const achados = [];
     let total = 0;
     if (!termos.length) return { termos, achados, total };
     TEMAS.forEach(t => {
       if (!t.teoria || (t.subtemas && t.subtemas.length)) return;
-      if (temaId && t.id !== temaId) return;
+      if (temas && !temas.includes(t.id)) return;
       blocosDoTema(t).forEach(b => {
         if (!termos.every(x => b.norm.includes(x))) return;
         total++;
@@ -76,25 +76,72 @@
     return (inicio > 0 ? '…' : '') + html + (fim < chars.length ? '…' : '');
   }
 
-  function irAte(tema, texto, telaOrigem) {
-    if (telaOrigem !== 'screen-study-content') {
-      origemTeoria = telaOrigem;
-      abrirTeoria(tema.id);
+  // pinta só as palavras buscadas, sem alterar o HTML da teoria (que pode ser salvo na edição)
+  function destacarPalavras(el, termos) {
+    if (!window.Highlight || !CSS.highlights) return;
+    const faixas = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let no = walker.nextNode(); no; no = walker.nextNode()) {
+      const norm = no.data.split('').map(c => normalizar(c)[0] || c).join('');
+      termos.forEach(x => {
+        for (let i = norm.indexOf(x); i >= 0; i = norm.indexOf(x, i + x.length)) {
+          const f = document.createRange();
+          f.setStart(no, i);
+          f.setEnd(no, i + x.length);
+          faixas.push(f);
+        }
+      });
     }
-    const corpo = document.querySelector('#teoria-container .teoria-body');
+    CSS.highlights.set('localizador', new Highlight(...faixas));
+    return faixas[0];
+  }
+
+  function limparDestaque() {
+    document.querySelectorAll('.loc-alvo').forEach(el => el.classList.remove('loc-alvo'));
+    if (window.CSS && CSS.highlights) CSS.highlights.delete('localizador');
+  }
+
+  function irAte(tema, texto, termos, telaOrigem) {
+    let raiz;
+    if (telaOrigem === 'teoria-panel') {
+      raiz = Array.from(document.querySelectorAll('#teoria-panel-body .teoria-body'))
+        .find(el => el.dataset.temaId === tema.id);
+      if (!raiz) raiz = document.getElementById('teoria-panel-body');
+    } else {
+      if (telaOrigem !== 'screen-study-content') {
+        origemTeoria = telaOrigem;
+        abrirTeoria(tema.id);
+      }
+      raiz = document.querySelector('#teoria-container .teoria-body');
+    }
+    const corpo = raiz;
     if (!corpo) return;
     const alvo = Array.from(corpo.querySelectorAll(SELETOR))
       .find(el => !el.querySelector(SELETOR) && textoDe(el) === texto);
     if (!alvo) return;
-    corpo.querySelectorAll('.loc-alvo').forEach(el => el.classList.remove('loc-alvo'));
+    limparDestaque();
     alvo.classList.add('loc-alvo');
-    alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const primeira = destacarPalavras(alvo, termos);
+    alvo.scrollIntoView({ block: 'start' });
+    // parágrafo longo: desce até a própria palavra ficar à vista
+    if (primeira) {
+      const sobra = primeira.getBoundingClientRect().top - window.innerHeight * 0.6;
+      if (sobra > 0) {
+        if (telaOrigem === 'teoria-panel') document.getElementById('teoria-panel-body').scrollTop += sobra;
+        else window.scrollBy(0, sobra);
+      }
+    }
   }
 
-  function criar(telaId, antesDeId, dica) {
+  // temas exibidos no painel do simulado
+  const temasDoPainel = () => Array.from(document.querySelectorAll('#teoria-panel-body .teoria-body'))
+    .map(el => el.dataset.temaId);
+
+  function criar(telaId, antesDe, dica) {
     const tela = document.getElementById(telaId);
-    const antes = document.getElementById(antesDeId);
-    if (!tela || !antes) return;
+    if (!tela) return;
+    const antes = antesDe ? document.getElementById(antesDe) : tela.firstElementChild;
+    const noPainel = telaId === 'teoria-panel';
 
     const caixa = document.createElement('div');
     caixa.className = 'localizador';
@@ -114,8 +161,10 @@
 
     function atualizar() {
       limparResultados();
-      const temaId = noTema && temaAtual ? temaAtual.id : null;
-      const { termos, achados, total } = buscar(campo.value, temaId);
+      limparDestaque();
+      lista.hidden = false;
+      const temas = noPainel ? temasDoPainel() : noTema && temaAtual ? [temaAtual.id] : null;
+      const { termos, achados, total } = buscar(campo.value, temas);
       if (!termos.length) return;
       info.textContent = !total ? 'Nada encontrado.'
         : total > achados.length ? `${total} trechos — mostrando ${achados.length}. Acrescente palavras para refinar.`
@@ -126,10 +175,17 @@
         item.className = 'loc-item';
         const titulo = [noTema ? '' : `${tema.icon} ${tema.nome}`, bloco.secao].filter(Boolean).join(' › ');
         item.innerHTML = `<div class="loc-titulo">${escapar(titulo)}</div><div class="loc-trecho">${trecho(bloco.texto, termos)}</div>`;
-        item.addEventListener('click', () => irAte(tema, bloco.texto, telaId));
+        item.addEventListener('click', () => {
+          // recolhe a lista para o trecho ficar visível; tocar no campo reabre
+          lista.hidden = true;
+          campo.blur();
+          irAte(tema, bloco.texto, termos, telaId);
+        });
         lista.appendChild(item);
       });
     }
+
+    campo.addEventListener('focus', () => { lista.hidden = false; });
 
     campo.addEventListener('input', () => {
       clearTimeout(espera);
@@ -137,16 +193,22 @@
     });
 
     // dentro do tema: ao trocar de tema, a busca anterior não vale mais
-    if (noTema) {
+    if (noTema || noPainel) {
       new MutationObserver(() => {
         clearTimeout(espera);
         campo.value = '';
         limparResultados();
-      }).observe(document.getElementById('teoria-container'), { childList: true });
+      }).observe(document.getElementById(noPainel ? 'teoria-panel-body' : 'teoria-container'), { childList: true });
     }
   }
 
-  criar('screen-materia-estudar', 'materia-estudar-grid', '🔎 Buscar em toda a teoria');
-  criar('screen-study-topics', 'study-tema-grid', '🔎 Buscar em toda a teoria');
-  criar('screen-study-content', 'teoria-container', '🔎 Buscar neste tema');
+  criar('screen-materia-estudar', null, '🔎 Buscar em toda a teoria');
+  criar('screen-study-topics', null, '🔎 Buscar em toda a teoria');
+  criar('screen-study-content', null, '🔎 Buscar neste tema');
+  criar('teoria-panel', 'teoria-panel-body', '🔎 Buscar nesta teoria');
+
+  // antes de editar a teoria, tira o contorno para não ser salvo junto
+  document.addEventListener('click', e => {
+    if (e.target.closest('#btn-editar-teoria, .btn-editar-secao-teoria')) limparDestaque();
+  }, true);
 })();

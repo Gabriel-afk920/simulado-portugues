@@ -1293,7 +1293,7 @@ function _mostrarTodasTeoriasEmpilhadas(temaIds) {
     const sec = document.createElement('div');
     sec.className = 'teoria-panel-tema';
     sec.id = `teoria-sec-${i}`;
-    sec.innerHTML = `<div class="teoria-sec-header"><h2>${t.icon} ${t.nome}</h2><button class="btn-editar-secao-teoria" data-tema-id="${t.id}" title="Editar teoria">✏️</button></div><div class="teoria-body" data-teoria-id="${t.id}">${t.teoria}</div>`;
+    sec.innerHTML = `<div class="teoria-sec-header"><h2>${t.icon} ${t.nome}</h2><button class="btn-editar-secao-teoria" data-tema-id="${t.id}" title="Editar teoria">✏️</button></div><div class="teoria-body" data-tema-id="${t.id}" data-teoria-id="${t.id}">${t.teoria}</div>`;
     body.appendChild(sec);
 
     // Carrega override do Firebase, se houver

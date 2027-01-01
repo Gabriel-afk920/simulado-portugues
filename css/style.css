@@ -633,13 +633,16 @@
     }
 
 /* ── Localizador da teoria ── */
-.localizador { margin: 12px 0 18px; text-align: left; }
+.localizador { position: -webkit-sticky; position: sticky; top: 0; z-index: 20; background: #0f172a; padding: 8px 0; margin-bottom: 10px; text-align: left; }
+.teoria-panel .localizador { position: static; background: transparent; padding: 10px 14px 0; margin: 0; }
+.loc-lista[hidden] { display: none; }
+::highlight(localizador) { background-color: #fde047; color: #111; }
 .loc-campo { width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 1rem; border-radius: 10px; border: 1px solid #64748b; background: transparent; color: inherit; }
 .loc-info { font-size: 0.85rem; color: #94a3b8; margin: 6px 0; }
-.loc-lista { max-height: 55vh; overflow-y: auto; }
+.loc-lista { max-height: 45vh; overflow-y: auto; }
 .loc-item { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border: 1px solid #64748b55; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .loc-item:hover, .loc-item:focus-visible { border-color: #3b82f6; }
 .loc-titulo { font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; }
 .loc-trecho { font-size: 0.9rem; line-height: 1.45; }
 .loc-trecho mark { background: #fde047; color: #111; border-radius: 2px; }
-.loc-alvo { scroll-margin-top: 80px; outline: 3px solid #facc15; outline-offset: 3px; border-radius: 4px; }
+.loc-alvo { scroll-margin-top: 100px; outline: 3px solid #facc15; outline-offset: 3px; border-radius: 4px; }

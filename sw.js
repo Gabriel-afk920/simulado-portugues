@@ -2,7 +2,7 @@
 
 // Bump this version whenever you deploy new files.
 // The browser detects any change in sw.js and reinstalls automatically.
-const CACHE_VERSION = 'v300';
+const CACHE_VERSION = 'v301';
 // partes do banco de questões -- lista atualizada por lib/banco_app.js
 const BANCO_ARQUIVOS = ['./questoes_banco.js', './questoes_banco_1.js', './questoes_banco_2.js', './questoes_banco_3.js'];
 const CACHE_NAME    = `simulado-portugues-${CACHE_VERSION}`;
@@ -28,7 +28,7 @@ const ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
+      .then(cache => cache.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))))
       .then(() =>
         // questoes_banco.js pré-cacheado separadamente para não bloquear install
         // caso a quota de armazenamento seja insuficiente no dispositivo.
