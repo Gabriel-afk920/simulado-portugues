@@ -45,7 +45,12 @@
       const texto = textoDe(el);
       if (!texto) return;
       if (/^H\d$/.test(el.tagName)) secao = texto;
-      blocos.push({ texto, norm: chave(texto), secao, nivel: el.tagName });
+      // parágrafo que começa com "Assunto — Lei/Decreto/art." também é assunto
+      const forte = el.querySelector(':scope > strong, :scope > a + strong');
+      const rotulo = forte && texto.startsWith(limpar(forte.textContent)) ? limpar(forte.textContent) : '';
+      const referencia = /—/.test(rotulo) && /\b(decreto|lei|art\.|constituicao|resolucao|exposicao de motivos)/.test(normalizar(rotulo))
+        && rotulo.length <= 160 ? rotulo.replace(/\s*:$/, '') : '';
+      blocos.push({ texto, norm: chave(texto), secao, nivel: el.tagName, referencia });
     });
     cache.set(t.id, { html, blocos });
     return blocos;
@@ -57,14 +62,19 @@
   // títulos da teoria que servem de assunto
   function assuntosDoTema(t) {
     const vistos = new Set([chave(t.nome)]);
-    return blocosDoTema(t).filter(b => {
-      if (!/^H\d$/.test(b.nivel)) return false;
-      if (b.nivel === 'H4' && !/\b(lei|decreto|resolucao)\b/.test(b.norm)) return false;
-      const k = b.norm.replace(/\s*\(universo completo\)/, '');
-      if (vistos.has(k) || GENERICO.test(k)) return false;
+    const achados = [];
+    blocosDoTema(t).forEach(b => {
+      const titulo = b.referencia || (/^H\d$/.test(b.nivel)
+        // sem numeração, setas e "(universo completo)"
+        ? b.texto.replace(/^(\d+\.\s*|▸\s*)/, '').replace(/\s*\(universo completo\)/i, '') : '');
+      if (!titulo) return;
+      if (b.nivel === 'H4' && !/\b(lei|decreto|resolucao)\b/.test(b.norm)) return;
+      const k = chave(titulo);
+      if (vistos.has(k) || GENERICO.test(k)) return;
       vistos.add(k);
-      return true;
-    }).map(b => ({ tema: t, texto: b.texto, titulo: b.texto.replace(/\s*\(universo completo\)/i, '') }));
+      achados.push({ tema: t, texto: b.texto, titulo, referencia: !!b.referencia });
+    });
+    return achados;
   }
 
   function buscarAssuntos(termos, temas) {
@@ -79,7 +89,8 @@
         if (peso) achados.push({ ...a, peso });
       });
     });
-    return achados.sort((a, b) => b.peso - a.peso || a.titulo.length - b.titulo.length);
+    // títulos antes das referências de item/artigo
+    return achados.sort((a, b) => b.peso - a.peso || !!a.referencia - !!b.referencia || a.titulo.length - b.titulo.length);
   }
 
   function buscar(consulta, temas) {
@@ -224,7 +235,7 @@
 
     const itemAssunto = (a, comTema) => botao('loc-item loc-assunto',
       (comTema && a.texto !== null ? `<div class="loc-titulo">${escapar(a.tema.icon + ' ' + a.tema.nome)}</div>` : '') +
-      `<div class="loc-trecho">${escapar(a.titulo)}</div>`,
+      `<div class="loc-trecho">${a.referencia ? '⚖️ ' : ''}${escapar(a.titulo)}</div>`,
       () => abrir(a.tema, a.texto, []));
 
     function grupo(rotulo, aoAbrir) {
@@ -248,16 +259,29 @@
         return;
       }
       const edital = typeof EDITAL_BACEN_2026 !== 'undefined' ? EDITAL_BACEN_2026 : {};
-      MATERIAS.forEach(m => {
-        const daMateria = temasComTeoria().filter(t => (t.materia || 'portugues') === m.id);
-        if (!daMateria.length) return;
-        lista.appendChild(grupo(`${m.icon} ${m.nome}`, d => daMateria.forEach(t => {
-          d.appendChild(grupo(`${t.icon} ${t.nome}${edital[t.id] ? ' · 📋 BACEN' : ''}`, dt => {
-            dt.appendChild(botao('loc-item loc-assunto', '<div class="loc-trecho">Abrir o tema completo</div>', () => abrir(t, null, [])));
-            assuntosDoTema(t).forEach(a => dt.appendChild(itemAssunto(a, false)));
-          }));
-        })));
+      const grupoTema = t => grupo(`${t.icon} ${t.nome}`, dt => {
+        dt.appendChild(botao('loc-item loc-assunto', '<div class="loc-trecho">Abrir o tema completo</div>', () => abrir(t, null, [])));
+        assuntosDoTema(t).forEach(a => dt.appendChild(itemAssunto(a, false)));
       });
+      const secao = rotulo => {
+        const h = document.createElement('div');
+        h.className = 'loc-secao';
+        h.textContent = rotulo;
+        lista.appendChild(h);
+      };
+      const juntar = (rotulo, temasDoGrupo) => {
+        if (temasDoGrupo.length) {
+          lista.appendChild(grupo(`${rotulo} (${temasDoGrupo.length})`, d => temasDoGrupo.forEach(t => d.appendChild(grupoTema(t)))));
+        }
+      };
+      const disciplinas = [...new Set(Object.values(edital))];
+      if (disciplinas.length) {
+        secao('📋 Edital BACEN 2026 — Técnico');
+        disciplinas.forEach(d => juntar(d, temasComTeoria().filter(t => edital[t.id] === d)));
+        secao('Todas as matérias');
+      }
+      MATERIAS.forEach(m => juntar(`${m.icon} ${m.nome}`,
+        temasComTeoria().filter(t => (t.materia || 'portugues') === m.id)));
     }
 
     function limparResultados() {
